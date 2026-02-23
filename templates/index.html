@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PromoSpread Dashboard</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+<script defer src="/static/js/dashboard.js"></script>
+</head>
+
+<body>
+
+<nav class="sidebar">
+<div class="logo">
+<i class="fas fa-rocket"></i>
+<span>PromoSpread</span>
+</div>
+
+<ul class="nav-links">
+<li class="active"><a href="/">Dashboard</a></li>
+<li><a href="/add-link">Add Link</a></li>
+<li><a href="/live">Live Feed</a></li>
+<li><a href="/history">History</a></li>
+</ul>
+
+<div class="scheduler-control">
+<h4>Scheduler</h4>
+
+<div id="scheduler-status" class="status-badge status-stopped">
+Stopped
+</div>
+
+<button id="btn-start" class="btn btn-success" onclick="startScheduler()">Start</button>
+<button id="btn-stop" class="btn btn-danger" style="display:none" onclick="stopScheduler()">Stop</button>
+</div>
+</nav>
+
+
+<main class="content">
+
+<header class="top-bar">
+<h1>Dashboard</h1>
+<div class="live-indicator">
+<span class="dot"></span>
+<span>Connecting...</span>
+</div>
+</header>
+
+
+<!-- STATS -->
+<div class="stats-grid">
+
+<div class="stat-card">
+<h3>{{ stats.active_links }}</h3>
+<p>Active Links</p>
+</div>
+
+<div class="stat-card">
+<h3>{{ stats.total_posts }}</h3>
+<p>Total Posts</p>
+</div>
+
+<div class="stat-card">
+<h3>{{ stats.total_emails_sent }}</h3>
+<p>Emails Sent</p>
+</div>
+
+<div class="stat-card">
+<h3>{{ stats.total_clicks }}</h3>
+<p>Total Clicks</p>
+</div>
+
+<div class="stat-card">
+<h3>{{ stats.total_sales }}</h3>
+<p>Sales</p>
+</div>
+
+<div class="stat-card">
+<h3>${{ "%.2f"|format(stats.total_revenue) }}</h3>
+<p>Revenue</p>
+</div>
+
+</div>
+
+
+
+<!-- LINKS TABLE -->
+<div class="section-header">
+<h2>Your Links</h2>
+<a href="/add-link" class="btn btn-primary">Add New</a>
+</div>
+
+<div class="links-table-container">
+<table class="data-table">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>URL</th>
+<th>Title</th>
+<th>Status</th>
+<th>Posts</th>
+<th>Emails</th>
+<th>Clicks</th>
+<th>Sales</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for link in links %}
+<tr>
+
+<td>{{ link.id }}</td>
+
+<td>{{ link.url }}</td>
+
+<td>{{ link.title or 'N/A' }}</td>
+
+<td>{{ link.status }}</td>
+
+<td>{{ link.total_posts }}</td>
+<td>{{ link.total_emails_sent }}</td>
+<td>{{ link.total_clicks }}</td>
+<td>{{ link.total_sales }}</td>
+
+<td>
+
+{% if link.status == 'active' %}
+<button onclick="pauseLink('{{ link.id }}')">Pause</button>
+{% else %}
+<button onclick="resumeLink('{{ link.id }}')">Resume</button>
+{% endif %}
+
+<button onclick="deleteLink('{{ link.id }}')">Delete</button>
+
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+</div>
+
+
+
+<!-- PLATFORM STATS -->
+<h2>Platform Distribution</h2>
+
+{% for p in stats.platform_stats %}
+<div>
+{{ p.platform }} — {{ p.count }}
+</div>
+{% endfor %}
+
+
+
+<!-- REGION STATS -->
+<h2>Region Distribution</h2>
+
+{% for r in stats.region_stats %}
+<div>
+{{ r.region }} — {{ r.count }}
+</div>
+{% endfor %}
+
+
+
+<!-- ACTIVITY -->
+<h2>Recent Activity</h2>
+
+{% for a in stats.recent_activity %}
+<div>
+{{ a.details }} — {{ a.timestamp }}
+</div>
+{% endfor %}
+
+
+</main>
+
+</body>
+</html>

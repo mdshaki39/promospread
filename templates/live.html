@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromoSpread — Live Feed</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-rocket"></i>
+            <span>PromoSpread</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="/add-link"><i class="fas fa-plus-circle"></i> Add Link</a></li>
+            <li class="active"><a href="/live"><i class="fas fa-broadcast-tower"></i> Live Feed</a></li>
+            <li><a href="/history"><i class="fas fa-calendar-alt"></i> History</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+        <header class="top-bar">
+            <h1><i class="fas fa-broadcast-tower"></i> Live Feed</h1>
+            <div class="live-indicator" id="live-dot">
+                <span class="dot pulse"></span> <span id="live-text">Live</span>
+            </div>
+        </header>
+        
+        <!-- Live Stats Bar -->
+        <div class="live-stats-bar">
+            <div class="live-stat">
+                <i class="fas fa-paper-plane"></i>
+                <span>Posts: <strong id="live-posts">0</strong></span>
+            </div>
+            <div class="live-stat">
+                <i class="fas fa-envelope"></i>
+                <span>Emails: <strong id="live-emails">0</strong></span>
+            </div>
+            <div class="live-stat">
+                <i class="fas fa-mouse-pointer"></i>
+                <span>Clicks: <strong id="live-clicks">0</strong></span>
+            </div>
+            <div class="live-stat">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Sales: <strong id="live-sales">0</strong></span>
+            </div>
+            <div class="live-stat">
+                <i class="fas fa-database"></i>
+                <span>Emails DB: <strong id="live-emails-db">0</strong></span>
+            </div>
+            <div class="live-stat">
+                <i class="fas fa-cogs"></i>
+                <span>Threads: <strong id="live-threads">0</strong></span>
+            </div>
+        </div>
+        
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterFeed('all')">All</button>
+            <button class="tab-btn" onclick="filterFeed('post')">Posts</button>
+            <button class="tab-btn" onclick="filterFeed('email')">Emails</button>
+            <button class="tab-btn" onclick="filterFeed('click')">Clicks</button>
+            <button class="tab-btn" onclick="filterFeed('sale')">Sales</button>
+            <button class="tab-btn" onclick="filterFeed('error')">Errors</button>
+        </div>
+        
+        <!-- Live Feed -->
+        <div class="live-feed" id="live-feed">
+            <div class="feed-placeholder">
+                <i class="fas fa-satellite-dish fa-3x"></i>
+                <p>Waiting for live updates...</p>
+                <p class="sub">Start the scheduler from the Dashboard to see real-time activity</p>
+            </div>
+        </div>
+        
+        <!-- Post Count by Platform -->
+        <div class="section-header">
+            <h2><i class="fas fa-chart-bar"></i> Platform Activity (Live)</h2>
+        </div>
+        <div id="live-platform-stats" class="chart-container">
+            <!-- Filled dynamically -->
+        </div>
+    </main>
+    
+    <script src="/static/js/live.js"></script>
+</body>
+</html>

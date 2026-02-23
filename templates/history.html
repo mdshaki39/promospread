@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromoSpread — History</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-rocket"></i>
+            <span>PromoSpread</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="/add-link"><i class="fas fa-plus-circle"></i> Add Link</a></li>
+            <li><a href="/live"><i class="fas fa-broadcast-tower"></i> Live Feed</a></li>
+            <li class="active"><a href="/history"><i class="fas fa-calendar-alt"></i> History</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+        <header class="top-bar">
+            <h1><i class="fas fa-calendar-alt"></i> History</h1>
+        </header>
+        
+        <div class="history-layout">
+            <!-- Calendar -->
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="btn btn-sm" onclick="prevMonth()">&lt;</button>
+                    <h3 id="calendar-title"></h3>
+                    <button class="btn btn-sm" onclick="nextMonth()">&gt;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <div class="cal-header">Sun</div>
+                    <div class="cal-header">Mon</div>
+                    <div class="cal-header">Tue</div>
+                    <div class="cal-header">Wed</div>
+                    <div class="cal-header">Thu</div>
+                    <div class="cal-header">Fri</div>
+                    <div class="cal-header">Sat</div>
+                </div>
+            </div>
+            
+            <!-- Day Details -->
+            <div class="day-details">
+                <h3 id="selected-date-title">Select a date to view activity</h3>
+                <div id="day-activity-feed" class="activity-feed">
+                    <div class="feed-placeholder">
+                        <i class="fas fa-calendar-check fa-3x"></i>
+                        <p>Click on a date in the calendar to see activity details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- All History Table -->
+        <div class="section-header">
+            <h2><i class="fas fa-list"></i> All Activity (Recent)</h2>
+        </div>
+        <div class="activity-feed" id="all-history">
+            {% for a in dates %}
+            <div class="history-date-item" onclick="loadDateHistory('{{ a.date }}')">
+                <div class="date-badge">{{ a.date }}</div>
+                <div class="events-count">{{ a.events }} events</div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+    
+    <script src="/static/js/history.js"></script>
+</body>
+</html>

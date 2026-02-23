@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromoSpread — Add Link</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-rocket"></i>
+            <span>PromoSpread</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li class="active"><a href="/add-link"><i class="fas fa-plus-circle"></i> Add Link</a></li>
+            <li><a href="/live"><i class="fas fa-broadcast-tower"></i> Live Feed</a></li>
+            <li><a href="/history"><i class="fas fa-calendar-alt"></i> History</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+        <header class="top-bar">
+            <h1><i class="fas fa-plus-circle"></i> Add Promotion Link</h1>
+        </header>
+        
+        <div class="form-container">
+            <form method="POST" action="/add-link" class="promo-form" id="add-link-form">
+                <div class="form-group">
+                    <label for="url"><i class="fas fa-link"></i> Promotion URL *</label>
+                    <input type="url" id="url" name="url" required 
+                           placeholder="https://your-product-link.com/promo" 
+                           class="form-input">
+                    <small>Enter the full URL you want to promote</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-heading"></i> Title (Optional)</label>
+                    <input type="text" id="title" name="title" 
+                           placeholder="My Amazing Product" 
+                           class="form-input">
+                    <small>A short title for your reference</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-align-left"></i> Description (Optional)</label>
+                    <textarea id="description" name="description" rows="3" 
+                              placeholder="Brief description of what this link promotes..."
+                              class="form-input"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket"></i> Add & Start Promoting
+                    </button>
+                    <a href="/" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </form>
+            
+            <div class="quick-add-section">
+                <h3><i class="fas fa-bolt"></i> Quick Add Multiple Links</h3>
+                <div class="form-group">
+                    <textarea id="bulk-urls" rows="6" 
+                              placeholder="Paste multiple URLs, one per line..."
+                              class="form-input"></textarea>
+                </div>
+                <button class="btn btn-success" onclick="bulkAddLinks()">
+                    <i class="fas fa-layer-group"></i> Add All Links
+                </button>
+                <div id="bulk-results"></div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        async function bulkAddLinks() {
+            const textarea = document.getElementById('bulk-urls');
+            const urls = textarea.value.split('\n').filter(u => u.trim());
+            const results = document.getElementById('bulk-results');
+            results.innerHTML = '';
+            
+            for (const url of urls) {
+                try {
+                    const resp = await fetch('/api/add-link', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({url: url.trim()})
+                    });
+                    const data = await resp.json();
+                    results.innerHTML += `<div class="result-item success"><i class="fas fa-check"></i> ${url.trim()} — Added (ID: ${data.link_id})</div>`;
+                } catch(e) {
+                    results.innerHTML += `<div class="result-item error"><i class="fas fa-times"></i> ${url.trim()} — Failed</div>`;
+                }
+            }
+            
+            textarea.value = '';
+        }
+    </script>
+</body>
+</html>
